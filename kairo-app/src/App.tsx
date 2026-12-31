@@ -32,11 +32,14 @@ const GROUPS: [string, LucideIcon, [string, LucideIcon][]][] = [
 ];
 
 export default function App() {
-  const [section, setSection] = useState("Kairo Gateway");
+  // Kept for this run of the app, so that Refresh stays on the same page.
+  const [section, setSection] = useState(() => sessionStorage.getItem("kairo.section") ?? "Kairo Gateway");
+  useEffect(() => sessionStorage.setItem("kairo.section", section), [section]);
   const store = useKeys();
   const apiKeys = useApiKeys();
   const [prefs, setPrefs] = usePreferences();
-  const [settingsPage, setSettingsPage] = useState<SettingsPage>("accessibility");
+  const [settingsPage, setSettingsPage] = useState<SettingsPage>(() => (sessionStorage.getItem("kairo.settingsPage") as SettingsPage) ?? "accessibility");
+  useEffect(() => sessionStorage.setItem("kairo.settingsPage", settingsPage), [settingsPage]);
   // Remembered between launches; starts collapsed on narrow windows.
   const [preferCollapsed, setCollapsed] = useState(() => {
     const saved = localStorage.getItem("kairo.sidebarCollapsed");
