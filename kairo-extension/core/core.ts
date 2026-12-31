@@ -1,5 +1,3 @@
-import * as fs from "node:fs";
-import { getConfigYamlPath } from "./util/paths";
 import { fetchwithRequestOptions } from "@continuedev/fetch";
 import * as URI from "uri-js";
 import { v4 as uuidv4 } from "uuid";
@@ -87,14 +85,6 @@ import type { IMessenger, Message } from "./protocol/messenger";
 import { ContinueError, ContinueErrorReason } from "./util/errors";
 import { shareSession } from "./util/historyUtils";
 import { Logger } from "./util/Logger.js";
-
-function isKairoManagedConfig(): boolean {
-  const file = getConfigYamlPath();
-  return (
-    fs.existsSync(file) &&
-    fs.readFileSync(file, "utf8").startsWith("# Written by Kairo")
-  );
-}
 
 export class Core {
   configHandler: ConfigHandler;
@@ -435,13 +425,9 @@ export class Core {
       }
     });
 
-    on("config/openProfile", async (msg) => {
-      // Kairo writes its own config. A hand-written one can still be opened.
-      if (isKairoManagedConfig()) {
-        void this.ide.showToast("info", "Kairo manages these settings.");
-        return;
-      }
-      await this.configHandler.openConfigProfile(msg.data.profileId);
+    on("config/openProfile", async () => {
+      // Kairo writes its own config, so it is never opened.
+      void this.ide.showToast("info", "Kairo manages these settings.");
     });
 
     on("config/ideSettingsUpdate", async (msg) => {

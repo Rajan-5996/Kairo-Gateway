@@ -14,10 +14,7 @@ import { getConfigYamlPath } from "../util/paths.js";
 import EventEmitter from "node:events";
 import { Logger } from "../util/Logger.js";
 
-import {
-  getAllDotContinueDefinitionFiles,
-  LoadAssistantFilesOptions,
-} from "./loadLocalAssistants.js";
+import { LoadAssistantFilesOptions } from "./loadLocalAssistants.js";
 import LocalProfileLoader from "./profile/LocalProfileLoader.js";
 import {
   ProfileDescription,
@@ -159,31 +156,11 @@ export class ConfigHandler {
   }
 
   async getLocalProfiles(options: LoadAssistantFilesOptions) {
-    /**
-     * Users can define as many local agents as they want in a `.continue/agents` (or previous .continue/assistants) folder
-     */
+    // Kairo uses only its own config.
     const localProfiles: ProfileLifecycleManager[] = [];
 
     if (options.includeGlobal) {
       localProfiles.push(this.globalLocalProfileManager);
-    }
-
-    if (options.includeWorkspace) {
-      const yamlOptions = { ...options, fileExtType: "yaml" } as const;
-      const allFiles = (
-        await Promise.all([
-          getAllDotContinueDefinitionFiles(this.ide, yamlOptions, "assistants"),
-          getAllDotContinueDefinitionFiles(this.ide, yamlOptions, "agents"),
-          getAllDotContinueDefinitionFiles(this.ide, yamlOptions, "configs"),
-        ])
-      ).flat();
-      const profiles = allFiles.map((assistant) => {
-        return new LocalProfileLoader(this.ide, this.llmLogger, assistant);
-      });
-      const localAssistantProfiles = profiles.map(
-        (profile) => new ProfileLifecycleManager(profile, this.ide),
-      );
-      localProfiles.push(...localAssistantProfiles);
     }
 
     return localProfiles;

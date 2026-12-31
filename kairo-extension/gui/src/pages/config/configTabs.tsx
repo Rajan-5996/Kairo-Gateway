@@ -81,22 +81,6 @@ export const topTabSections: TabSection[] = [
     ],
   },
   {
-    id: "agents-orgs",
-    showTopDivider: true,
-    tabs: [
-      {
-        id: "configs",
-        label: "Configs",
-        component: (
-          <ConfigSection>
-            <ConfigsSection />
-          </ConfigSection>
-        ),
-        icon: <DocumentIcon className="xs:h-4 xs:w-4 h-3 w-3 flex-shrink-0" />,
-      },
-    ],
-  },
-  {
     id: "indexing",
     showTopDivider: true,
     tabs: [
@@ -134,8 +118,25 @@ export const bottomTabSections: TabSection[] = [
   },
 ];
 
+// Reached only from error messages, so it has no entry in the sidebar.
+const hiddenTabs: TabOption[] = [
+      {
+        id: "configs",
+        label: "Problems",
+        component: (
+          <ConfigSection>
+            <ConfigsSection />
+          </ConfigSection>
+        ),
+        icon: <DocumentIcon className="xs:h-4 xs:w-4 h-3 w-3 flex-shrink-0" />,
+      },
+];
+
 export const getAllTabs = (): TabOption[] => {
-  return [...topTabSections, ...bottomTabSections].flatMap(
-    (section) => section.tabs,
-  );
+  return [
+    ...[...topTabSections, ...bottomTabSections].flatMap(
+      (section) => section.tabs,
+    ),
+    ...hiddenTabs,
+  ];
 };

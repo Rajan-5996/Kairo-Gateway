@@ -1,5 +1,4 @@
 import {
-  ArrowLeftIcon,
   ChatBubbleOvalLeftIcon,
 } from "@heroicons/react/24/outline";
 import { Editor, JSONContent } from "@tiptap/react";
@@ -18,7 +17,6 @@ import styled from "styled-components";
 import { Button, lightGray, vscBackground } from "../../components";
 import { useFindWidget } from "../../components/find/FindWidget";
 import TimelineItem from "../../components/gui/TimelineItem";
-import { NewSessionButton } from "../../components/mainInput/belowMainInput/NewSessionButton";
 import ThinkingBlockPeek from "../../components/mainInput/belowMainInput/ThinkingBlockPeek";
 import ContinueInputBox from "../../components/mainInput/ContinueInputBox";
 import { useOnboardingCard } from "../../components/OnboardingCard";
@@ -38,7 +36,6 @@ import {
   updateToolCallOutput,
 } from "../../redux/slices/sessionSlice";
 import { streamEditThunk } from "../../redux/thunks/edit";
-import { loadLastSession } from "../../redux/thunks/session";
 import { streamResponseThunk } from "../../redux/thunks/streamResponse";
 import { isJetBrains, isMetaEquivalentKeyPressed } from "../../util";
 import { ToolCallDiv } from "./ToolCallDiv";
@@ -108,6 +105,9 @@ export function Chat() {
   const ideMessenger = useContext(IdeMessengerContext);
   const reduxStore = useStore<RootState>();
   const onboardingCard = useOnboardingCard();
+  const hasChatModels = useAppSelector(
+    (state) => !!state.config.config.modelsByRole?.chat?.length,
+  );
   const showSessionTabs = useAppSelector(
     (store) => store.config.config.ui?.showSessionTabs,
   );
@@ -123,7 +123,6 @@ export function Chat() {
   const codeToEdit = useAppSelector((state) => state.editModeState.codeToEdit);
   const isInEdit = useAppSelector((store) => store.session.isInEdit);
 
-  const lastSessionId = useAppSelector((state) => state.session.lastSessionId);
   const hasDismissedExploreDialog = useAppSelector(
     (state) => state.ui.hasDismissedExploreDialog,
   );
@@ -411,7 +410,17 @@ export function Chat() {
             </div>
           ))}
       </StepsDiv>
-      <div className={"relative shrink-0"}>
+      <div
+        className={`relative shrink-0 ${history.length === 0 && !isInEdit ? "my-auto" : ""}`}
+      >
+        {history.length === 0 && !isInEdit && (
+          <div className="pb-3 text-center">
+            <h1 className="m-0 text-xl font-semibold">Kairo</h1>
+            <p className="text-description m-0 mt-1 text-xs">
+              What are we building today?
+            </p>
+          </div>
+        )}
         <ContinueInputBox
           isMainInput
           isLastUserInput={false}
@@ -426,25 +435,12 @@ export function Chat() {
             pointerEvents: isStreaming ? "none" : "auto",
           }}
         >
-          <div className="flex flex-row items-center justify-between pb-1 pl-0.5 pr-2">
-            <div className="xs:inline hidden">
-              {history.length === 0 && lastSessionId && !isInEdit && (
-                <NewSessionButton
-                  onClick={async () => {
-                    await dispatch(loadLastSession());
-                  }}
-                  className="flex items-center gap-2"
-                >
-                  <ArrowLeftIcon className="h-3 w-3" />
-                  <span className="text-xs">Last Session</span>
-                </NewSessionButton>
-              )}
-            </div>
-          </div>
           <FatalErrorIndicator />
           {!hasDismissedExploreDialog && <ExploreDialogWatcher />}
           {history.length === 0 && (
-            <EmptyChatBody showOnboardingCard={onboardingCard.show} />
+            <EmptyChatBody
+              showOnboardingCard={onboardingCard.show && !hasChatModels}
+            />
           )}
         </div>
       </div>

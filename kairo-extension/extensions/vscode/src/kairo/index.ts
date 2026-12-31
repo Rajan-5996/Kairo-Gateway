@@ -7,6 +7,7 @@ import { getContinueGlobalPath } from "core/util/paths";
 import * as vscode from "vscode";
 
 import { buildConfig, GATEWAY, MARKER } from "./config";
+import { protectConfig } from "./protect";
 
 const KEY = "kairo.apiKey";
 
@@ -91,6 +92,8 @@ function isRunning(): Promise<boolean> {
 }
 
 export function setupKairo(context: vscode.ExtensionContext): void {
+  protectConfig(context);
+
   const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
   status.command = "kairo.setUp";
   status.show();

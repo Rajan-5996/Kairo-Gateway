@@ -28,7 +28,7 @@ export const isValidSnippet = (snippet: AutocompleteSnippet): boolean => {
 
   if (
     (snippet as AutocompleteCodeSnippet).filepath?.startsWith(
-      "output:extension-output-kairo.kairo-code",
+      "output:extension-output-KairoGateway.kairo-code",
     )
   ) {
     return false;

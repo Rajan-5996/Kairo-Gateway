@@ -1,7 +1,6 @@
-import { useContext, useMemo } from "react";
+import { useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/Auth";
-import { IdeMessengerContext } from "../../context/IdeMessenger";
 import { useAppSelector } from "../../redux/hooks";
 import { CONFIG_ROUTES } from "../../util/navigation";
 import Alert from "../gui/Alert";
@@ -9,7 +8,6 @@ import Alert from "../gui/Alert";
 export const FatalErrorIndicator = () => {
   const { refreshProfiles } = useAuth();
   const configError = useAppSelector((store) => store.config.configError);
-  const ideMessenger = useContext(IdeMessengerContext);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -41,17 +39,6 @@ export const FatalErrorIndicator = () => {
       {". "}
       <span>{`Chat is disabled until a model is available.`}</span>
       <div className="mt-2 flex flex-row flex-wrap items-center gap-x-3 gap-y-1.5">
-        <div
-          onClick={() => {
-            ideMessenger.post(
-              "openUrl",
-              "https://docs.continue.dev/troubleshooting",
-            );
-          }}
-          className="cursor-pointer underline"
-        >
-          Help
-        </div>
         {configLoading ? (
           <div>Reloading...</div>
         ) : (

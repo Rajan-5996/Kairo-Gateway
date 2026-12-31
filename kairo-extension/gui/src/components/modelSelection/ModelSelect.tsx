@@ -1,3 +1,4 @@
+import { fitsMode } from "../../kairo/models";
 import {
   ArrowPathIcon,
   ChevronDownIcon,
@@ -5,7 +6,7 @@ import {
   CubeIcon,
   PlusIcon,
 } from "@heroicons/react/24/outline";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/Auth";
 import { AddModelForm } from "../../forms/AddModelForm";
@@ -143,6 +144,35 @@ function ModelSelect() {
     allModels = config.modelsByRole.chat;
   }
 
+  // Each mode has its own kind of model, and remembers the one last used.
+  const mode = useAppSelector((store) => store.session.mode);
+  const modeModels = useMemo(() => {
+    const fitting = allModels.filter((model) => fitsMode(model.model, mode));
+    return isInEdit || fitting.length === 0 ? allModels : fitting;
+  }, [allModels, mode, isInEdit]);
+
+  useEffect(() => {
+    if (isInEdit || !selectedProfile || !selectedModel) return;
+    const key = `kairoModel.${mode === "agent" ? "agent" : "chat"}`;
+    if (modeModels.some((model) => model.title === selectedModel.title)) {
+      localStorage.setItem(key, selectedModel.title);
+      return;
+    }
+    const last = localStorage.getItem(key);
+    const next =
+      modeModels.find((model) => model.title === last) ?? modeModels[0];
+    if (next) {
+      void dispatch(
+        updateSelectedModelByRole({
+          selectedProfile,
+          role: "chat",
+          modelTitle: next.title,
+        }),
+      );
+    }
+    // Only a mode or list change moves the selection, not the other way round.
+  }, [mode, modeModels, selectedModel?.title, selectedProfile?.id, isInEdit]);
+
   // Sort so that options without an API key are at the end
   useEffect(() => {
     const alphaSort = options.sort((a, b) => a.title.localeCompare(b.title));
@@ -156,7 +186,7 @@ function ModelSelect() {
 
   useEffect(() => {
     setOptions(
-      allModels.map((model) => {
+      modeModels.map((model) => {
         return {
           value: model.title,
           title: modelSelectTitle(model),
@@ -166,7 +196,7 @@ function ModelSelect() {
         };
       }),
     );
-  }, [allModels]);
+  }, [modeModels]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -302,7 +332,7 @@ function ModelSelect() {
 
           {!isConfigLoading && (
             <>
-<Divider className="!my-0" />
+              <Divider className="!my-0" />
               <div className="text-description flex items-center justify-start p-2">
                 <span className="block" style={{ fontSize: tinyFont }}>
                   <code>{getMetaKeyLabel()}'</code> to toggle model

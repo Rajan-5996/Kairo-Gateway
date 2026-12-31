@@ -1,4 +1,5 @@
 import {
+  Cog6ToothIcon,
   CubeIcon,
   ExclamationTriangleIcon,
   PencilIcon,
@@ -18,7 +19,6 @@ import HoverItem from "../../InputToolbar/HoverItem";
 
 import { useAuth } from "../../../../context/Auth";
 import { CONFIG_ROUTES } from "../../../../util/navigation";
-import { AssistantAndOrgListbox } from "../../../AssistantAndOrgListbox";
 
 export function BlockSettingsTopToolbar() {
   const navigate = useNavigate();
@@ -116,10 +116,10 @@ export function BlockSettingsTopToolbar() {
         )}
       </div>
 
-      <ToolTip place="top" content="Select Config">
-        <div>
-          <AssistantAndOrgListbox variant="lump" />
-        </div>
+      <ToolTip place="top" content="Settings">
+        <HoverItem onClick={() => navigate(CONFIG_ROUTES.SETTINGS)} px={2}>
+          <Cog6ToothIcon className="text-description-muted h-3.5 w-3.5 hover:brightness-125" />
+        </HoverItem>
       </ToolTip>
     </div>
   );

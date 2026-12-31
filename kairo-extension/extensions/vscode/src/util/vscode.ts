@@ -22,7 +22,7 @@ export function getNonce() {
 }
 
 export function getExtensionUri(): vscode.Uri {
-  return vscode.extensions.getExtension("kairo.kairo-code")!.extensionUri;
+  return vscode.extensions.getExtension("KairoGateway.kairo-code")!.extensionUri;
 }
 
 export function getViewColumnOfFile(

@@ -87,7 +87,7 @@ function InputToolbar(props: InputToolbarProps) {
         <div className="xs:gap-1.5 flex flex-row items-center gap-1">
           {!isInEdit && (
             <ToolTip place="top" content="Select Mode">
-              <HoverItem className="!p-0">
+              <HoverItem className="flex flex-row items-center gap-1 !p-0">
                 <ModeSelect />
                 <ApprovalSelect />
               </HoverItem>

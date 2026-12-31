@@ -2,7 +2,6 @@ import { ModelRole } from "@continuedev/config-yaml";
 import { ModelDescription } from "core";
 import { useContext, useState } from "react";
 import Shortcut from "../../../components/gui/Shortcut";
-import { useEditModel } from "../../../components/mainInput/Lump/useEditBlock";
 import { Card, Divider, Toggle } from "../../../components/ui";
 import { useAuth } from "../../../context/Auth";
 import { IdeMessengerContext } from "../../../context/IdeMessenger";
@@ -54,7 +53,6 @@ export function ModelsSection() {
     );
   }
 
-  const handleConfigureModel = useEditModel();
 
   function handleAddModel() {
     dispatch(setShowDialog(true));
@@ -101,7 +99,6 @@ export function ModelsSection() {
           models={config.modelsByRole.chat}
           selectedModel={config.selectedModelByRole.chat ?? undefined}
           onSelect={(model) => handleRoleUpdate("chat", model)}
-          onConfigure={handleConfigureModel}
           setupURL={MODEL_DOCS_URLS.chat.setup}
         />
 
@@ -127,7 +124,6 @@ export function ModelsSection() {
           models={config.modelsByRole.autocomplete}
           selectedModel={config.selectedModelByRole.autocomplete ?? undefined}
           onSelect={(model) => handleRoleUpdate("autocomplete", model)}
-          onConfigure={handleConfigureModel}
           setupURL={MODEL_DOCS_URLS.autocomplete.setup}
         />
 
@@ -160,7 +156,6 @@ export function ModelsSection() {
               models={config.modelsByRole.edit}
               selectedModel={config.selectedModelByRole.edit ?? undefined}
               onSelect={(model) => handleRoleUpdate("edit", model)}
-              onConfigure={handleConfigureModel}
               setupURL={MODEL_DOCS_URLS.edit.setup}
             />
           </>
@@ -182,7 +177,6 @@ export function ModelsSection() {
               models={config.modelsByRole.apply}
               selectedModel={config.selectedModelByRole.apply ?? undefined}
               onSelect={(model) => handleRoleUpdate("apply", model)}
-              onConfigure={handleConfigureModel}
               setupURL="https://docs.continue.dev/customize/model-roles/apply"
             />
 
@@ -195,7 +189,6 @@ export function ModelsSection() {
               models={config.modelsByRole.embed}
               selectedModel={config.selectedModelByRole.embed ?? undefined}
               onSelect={(model) => handleRoleUpdate("embed", model)}
-              onConfigure={handleConfigureModel}
               setupURL="https://docs.continue.dev/customize/model-roles/embeddings"
             />
 
@@ -208,7 +201,6 @@ export function ModelsSection() {
               models={config.modelsByRole.rerank}
               selectedModel={config.selectedModelByRole.rerank ?? undefined}
               onSelect={(model) => handleRoleUpdate("rerank", model)}
-              onConfigure={handleConfigureModel}
               setupURL="https://docs.continue.dev/customize/model-roles/reranking"
             />
           </div>

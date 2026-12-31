@@ -156,7 +156,7 @@ export function getMetaKeyName() {
 }
 
 export function getExtensionVersion(): string {
-  const extension = vscode.extensions.getExtension("kairo.kairo-code");
+  const extension = vscode.extensions.getExtension("KairoGateway.kairo-code");
   return extension?.packageJSON.version || "0.1.0";
 }
 
