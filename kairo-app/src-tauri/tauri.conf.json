@@ -31,7 +31,9 @@
         "base-uri": "'self'",
         "frame-ancestors": "'none'"
       },
-      "dangerousDisableAssetCspModification": ["style-src"]
+      "dangerousDisableAssetCspModification": [
+        "style-src"
+      ]
     }
   },
   "bundle": {
@@ -44,5 +46,11 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEJFODE0M0FFNzc2NTIxM0EKUldRNklXVjNya09Cdm00OStHS2pmOVY1WnMwVHVzN0FGdW95UDNmWG4rVEtxNndDd3JDQU05WFcK",
+      "endpoints": []
+    }
   }
 }

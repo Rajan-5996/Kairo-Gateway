@@ -27,11 +27,18 @@ pub struct Data {
     pub selected_model: String,
     #[serde(rename = "selected-embedding-model", default)]
     pub selected_embedding_model: String,
+    #[serde(rename = "auto-update", default)]
+    pub auto_update: Option<bool>,
 }
 
 const DEFAULT_MODEL: &str = "DomoGPT - Large v2.2";
 
 impl Data {
+    /// On until the user turns it off.
+    pub fn auto_update(&self) -> bool {
+        self.auto_update.unwrap_or(true)
+    }
+
     pub fn embedding_model(&self) -> &str {
         match self.selected_embedding_model.as_str() {
             "" => "Domo Embed - v2",

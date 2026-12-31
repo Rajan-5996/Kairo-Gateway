@@ -17,6 +17,7 @@ import Domo from "@/gateway/Domo";
 import Logs from "@/gateway/Logs";
 import Overview from "@/gateway/Overview";
 import GatewaySettings from "@/gateway/Settings";
+import Updates from "@/settings/Updates";
 import { Accessibility, Theme } from "@/settings/Appearance";
 import { usePreferences } from "@/settings/preferences";
 import SecondarySidebar, { type SidebarConfig } from "@/components/SecondarySidebar";
@@ -205,6 +206,7 @@ export default function App() {
                   {settingsPage === "accessibility" && <Accessibility prefs={prefs} onChange={setPrefs} />}
                   {settingsPage === "theme" && <Theme prefs={prefs} onChange={setPrefs} />}
                   {settingsPage === "gateway" && <GatewaySettings />}
+                  {settingsPage === "updates" && <Updates />}
                 </>
               )}
               {section === "Logs" && <Logs />}

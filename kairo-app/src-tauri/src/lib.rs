@@ -6,6 +6,7 @@ mod gateway;
 mod logger;
 mod models;
 mod stats;
+mod updater;
 mod vault;
 
 use std::sync::Arc;
@@ -27,6 +28,7 @@ pub fn run() {
             Some(vec![background::HIDDEN_ARG]),
         ))
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
             let folder = app.path().app_data_dir()?;
             std::fs::create_dir_all(&folder)?;
@@ -39,6 +41,7 @@ pub fn run() {
             }
             app.manage(store.clone());
             app.manage(stats::Started(chrono::Local::now()));
+            updater::watch(app.handle().clone(), store.clone());
             tauri::async_runtime::spawn(gateway::serve(store));
             background::setup(app)?;
             Ok(())
@@ -66,7 +69,11 @@ pub fn run() {
             stats::gateway_stats,
             stats::gateway_info,
             models::list_models,
-            models::model_details
+            models::model_details,
+            updater::update_settings,
+            updater::set_auto_update,
+            updater::check_for_update,
+            updater::install_update
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
