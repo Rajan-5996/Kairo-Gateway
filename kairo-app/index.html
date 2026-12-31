@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kairo</title>
+    <style>
+      /* Splash screen. Plain HTML and CSS so it shows before the app's scripts load, then fades away. */
+      #splash { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+        background: radial-gradient(circle at 50% 40%, #7030b1, #43145e 60%, #25093a); animation: splash-out 0.5s ease 2s forwards; }
+      #splash img { width: 128px; height: 128px; filter: drop-shadow(0 14px 30px rgb(0 0 0 / 0.35)); animation: splash-in 0.7s ease both; }
+      #splash p { margin: 0; padding-left: 0.4em; color: #fff; font: 800 38px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.4em; animation: splash-in 0.7s ease 0.25s both; }
+      @keyframes splash-in { from { opacity: 0; transform: translateY(10px) scale(0.96); } }
+      @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+    </style>
+  </head>
+
+  <body>
+    <div id="splash" data-tauri-drag-region aria-hidden="true">
+      <img src="/logo.svg" alt="" />
+      <p>KAIRO.</p>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

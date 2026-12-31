@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="stem" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7030b1"/>
+      <stop offset="1" stop-color="#43145e"/>
+    </linearGradient>
+    <linearGradient id="upper" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#7030b1"/>
+      <stop offset="1" stop-color="#c58bf0"/>
+    </linearGradient>
+    <linearGradient id="lower" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#43145e"/>
+      <stop offset="1" stop-color="#8a45c9"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="240" fill="#ffffff"/>
+  <!-- A faceted K: a straight stem and two folded ribbons. -->
+  <path d="M256 224 H400 V800 H256 Z" fill="url(#stem)"/>
+  <path d="M400 512 L640 224 H816 L512 584 Z" fill="url(#upper)"/>
+  <path d="M400 512 L512 440 L816 800 H640 Z" fill="url(#lower)"/>
+</svg>

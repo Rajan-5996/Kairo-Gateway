@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --radius: 0.5rem;
+  --background: #faf8fd;
+  --foreground: #1d1229;
+  --card: #ffffff;
+  --card-foreground: #1d1229;
+  --popover: #ffffff;
+  --popover-foreground: #1d1229;
+  --primary: #7030b1;
+  --primary-foreground: #ffffff;
+  --secondary: #f3edfa;
+  --secondary-foreground: #1d1229;
+  --muted: #f3edfa;
+  --muted-foreground: #665a75;
+  --accent: #f3e8ff;
+  --accent-foreground: #43145e;
+  --destructive: #c93636;
+  --success: #137a50;
+  --warning: #8f5f00;
+  --border: #e9e1f2;
+  --input: #dccfea;
+  --ring: #7030b1;
+  --sidebar: #5e2a8c;
+  --subbar: #f8f4fd;
+}
+
+@theme inline {
+  --ease-sidebar: cubic-bezier(0.32, 0.72, 0, 1);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-subbar: var(--subbar);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0e0a14;
+  --foreground: #f7f4fb;
+  --card: #17111f;
+  --card-foreground: #f7f4fb;
+  --popover: #1e1629;
+  --popover-foreground: #f7f4fb;
+  --primary: #b98ae6;
+  --primary-foreground: #160b22;
+  --secondary: #1e1629;
+  --secondary-foreground: #f7f4fb;
+  --muted: #1e1629;
+  --muted-foreground: #a79bb8;
+  --accent: #291d38;
+  --accent-foreground: #f7f4fb;
+  --destructive: #ef6464;
+  --success: #35c98a;
+  --warning: #e9b45b;
+  --border: #2e2340;
+  --input: #2e2340;
+  --ring: #b98ae6;
+  --subbar: #150f1f;
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+@layer base {
+  html { font-size: 80%; }
+  * { @apply border-border outline-ring/50; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  }
+}

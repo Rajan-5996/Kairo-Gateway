@@ -1,0 +1,3 @@
+# Keep build output on D:, because C: is short of space. Specific to this computer.
+[build]
+target-dir = "D:/kairo-target"
