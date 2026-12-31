@@ -1,0 +1,798 @@
+{
+  "name": "kairo-code",
+  "icon": "media/icon.png",
+  "author": "Kairo",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rajan-5996/Kairo-Gateway"
+  },
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "bugs": {
+    "url": "https://github.com/Rajan-5996/Kairo-Gateway/issues"
+  },
+  "homepage": "https://github.com/Rajan-5996/Kairo-Gateway#readme",
+  "license": "Apache-2.0",
+  "displayName": "Kairo",
+  "pricing": "Free",
+  "description": "Kairo coding assistant, based on Continue (Apache 2.0).",
+  "publisher": "kairo",
+  "engines": {
+    "vscode": "^1.70.0",
+    "node": ">=20.20.1"
+  },
+  "engine-strict": true,
+  "galleryBanner": {
+    "color": "#1E1E1E",
+    "theme": "dark"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Programming Languages",
+    "Education",
+    "Machine Learning",
+    "Snippets"
+  ],
+  "keywords": [
+    "chatgpt",
+    "cline",
+    "roo",
+    "github",
+    "copilot",
+    "claude",
+    "mistral",
+    "codestral",
+    "ai"
+  ],
+  "activationEvents": [
+    "onUri",
+    "onStartupFinished",
+    "onView:continueGUIView"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "filenames": [
+          "config.json",
+          ".continuerc.json"
+        ],
+        "id": "jsonc"
+      },
+      {
+        "id": "promptLanguage",
+        "extensions": [
+          ".prompt"
+        ],
+        "aliases": [
+          "Prompt Language"
+        ],
+        "configuration": "./prompt-file-language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "promptLanguage",
+        "scopeName": "source.prompt",
+        "path": "./media/prompt.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Kairo",
+      "properties": {
+        "kairo.showInlineTip": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline suggestion to use the Kairo keyboard shortcuts (e.g. \"Cmd/Ctrl L to select code, Cmd/Ctrl I to edit\")."
+        },
+        "kairo.disableQuickFix": {
+          "type": "boolean",
+          "default": false,
+          "description": "Disable the quick fix feature."
+        },
+        "kairo.enableQuickActions": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Enable the experimental Quick Actions feature."
+        },
+        "kairo.enableTabAutocomplete": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Enable Kairo's tab autocomplete feature."
+        },
+        "kairo.enableNextEdit": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Enable Kairo's next edit feature."
+        },
+        "kairo.pauseTabAutocompleteOnBattery": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Pause Kairo's tab autocomplete feature when your battery is low."
+        },
+        "kairo.pauseCodebaseIndexOnStart": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Pause Kairo's codebase index on start."
+        },
+        "kairo.enableConsole": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Enable a console to log and explore model inputs and outputs. It can be found in the bottom panel."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "kairo.applyCodeFromChat",
+        "category": "Kairo",
+        "title": "Apply code from chat",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.acceptDiff",
+        "category": "Kairo",
+        "title": "Accept Diff",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.rejectDiff",
+        "category": "Kairo",
+        "title": "Reject Diff",
+        "group": "Continue",
+        "icon": "$(stop)"
+      },
+      {
+        "command": "kairo.acceptVerticalDiffBlock",
+        "category": "Kairo",
+        "title": "Accept Vertical Diff Block",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.rejectVerticalDiffBlock",
+        "category": "Kairo",
+        "title": "Reject Vertical Diff Block",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.focusEdit",
+        "category": "Kairo",
+        "title": "Add to Edit",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.focusContinueInput",
+        "category": "Kairo",
+        "title": "Add Highlighted Code to Context and Clear Chat",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.focusContinueInputWithoutClear",
+        "category": "Kairo",
+        "title": "Add to Chat",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.debugTerminal",
+        "category": "Kairo",
+        "title": "Debug Terminal",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.exitEditMode",
+        "category": "Kairo",
+        "title": "Exit Edit Mode",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.openConfigPage",
+        "category": "Kairo",
+        "title": "Open Settings",
+        "icon": "$(gear)",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.toggleTabAutocompleteEnabled",
+        "category": "Kairo",
+        "title": "Toggle Autocomplete Enabled",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.forceAutocomplete",
+        "title": "Kairo: Force Autocomplete",
+        "category": "Kairo"
+      },
+      {
+        "command": "kairo.selectFilesAsContext",
+        "category": "Kairo",
+        "title": "Select Files as Context",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.newSession",
+        "category": "Kairo",
+        "title": "New Session",
+        "icon": "$(add)",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.shareSession",
+        "category": "Kairo",
+        "title": "Share Current Chat Session as Markdown",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.viewHistory",
+        "category": "Kairo",
+        "title": "View History",
+        "icon": "$(history)",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.viewLogs",
+        "category": "Kairo",
+        "title": "View Logs",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.clearConsole",
+        "category": "Kairo",
+        "title": "Clear Console",
+        "icon": "$(clear-all)",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.navigateTo",
+        "category": "Kairo",
+        "title": "Navigate to a path",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.writeCommentsForCode",
+        "category": "Kairo",
+        "title": "Write Comments for this Code",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.writeDocstringForCode",
+        "category": "Kairo",
+        "title": "Write a Docstring for this Code",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.fixCode",
+        "category": "Kairo",
+        "title": "Fix this Code",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.optimizeCode",
+        "category": "Kairo",
+        "title": "Optimize this Code",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.fixGrammar",
+        "category": "Kairo",
+        "title": "Fix Grammar / Spelling",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.codebaseForceReIndex",
+        "category": "Kairo",
+        "title": "Codebase Force Re-Index",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.rebuildCodebaseIndex",
+        "category": "Kairo",
+        "title": "Rebuild codebase index",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.docsIndex",
+        "category": "Kairo",
+        "title": "Docs Index",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.docsReIndex",
+        "category": "Kairo",
+        "title": "Docs Force Re-Index",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.focusContinueInput",
+        "category": "Kairo",
+        "title": "Focus Kairo Chat",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.toggleNextEditEnabled",
+        "title": "Kairo: Toggle Next Edit"
+      },
+      {
+        "command": "kairo.nextEditWindow.hideNextEditSuggestion",
+        "category": "Kairo",
+        "title": "Hide Next Edit Suggestion"
+      },
+      {
+        "command": "kairo.nextEditWindow.acceptNextEditSuggestion",
+        "category": "Kairo",
+        "title": "Accept Next Edit Suggestion"
+      },
+      {
+        "command": "kairo.forceNextEdit",
+        "category": "Kairo",
+        "title": "Kairo: Force Next Edit"
+      },
+      {
+        "command": "kairo.acceptJump",
+        "category": "Kairo",
+        "title": "Kairo: Accept Jump Suggestion"
+      },
+      {
+        "command": "kairo.rejectJump",
+        "category": "Kairo",
+        "title": "Kairo: Reject Jump Suggestion"
+      },
+      {
+        "command": "kairo.openInNewWindow",
+        "category": "Kairo",
+        "title": "Open in new window",
+        "group": "Continue"
+      },
+      {
+        "command": "kairo.explain",
+        "title": "Explain",
+        "category": "Kairo"
+      },
+      {
+        "command": "kairo.writeTests",
+        "title": "Write tests",
+        "category": "Kairo"
+      },
+      {
+        "command": "kairo.review",
+        "title": "Review",
+        "category": "Kairo"
+      },
+      {
+        "command": "kairo.fix",
+        "title": "Fix",
+        "category": "Kairo"
+      },
+      {
+        "command": "kairo.setUp",
+        "title": "Connect / refresh models",
+        "category": "Kairo"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "kairo.focusContinueInput",
+        "mac": "cmd+l",
+        "key": "ctrl+l"
+      },
+      {
+        "command": "kairo.focusContinueInputWithoutClear",
+        "mac": "cmd+shift+l",
+        "key": "ctrl+shift+l"
+      },
+      {
+        "command": "kairo.acceptDiff",
+        "mac": "shift+cmd+enter",
+        "key": "shift+ctrl+enter",
+        "when": "kairo.diffVisible"
+      },
+      {
+        "command": "kairo.rejectDiff",
+        "mac": "shift+cmd+backspace",
+        "key": "shift+ctrl+backspace",
+        "when": "kairo.diffVisible"
+      },
+      {
+        "command": "kairo.rejectDiff",
+        "mac": "cmd+z",
+        "key": "ctrl+z",
+        "when": "kairo.diffVisible"
+      },
+      {
+        "command": "kairo.quickEditHistoryUp",
+        "mac": "up",
+        "key": "up",
+        "when": "false && kairo.quickEditHistoryFocused"
+      },
+      {
+        "command": "kairo.quickEditHistoryDown",
+        "mac": "down",
+        "key": "down",
+        "when": "false && kairo.quickEditHistoryFocused"
+      },
+      {
+        "command": "kairo.acceptVerticalDiffBlock",
+        "mac": "alt+cmd+y",
+        "key": "alt+ctrl+y"
+      },
+      {
+        "command": "kairo.rejectVerticalDiffBlock",
+        "mac": "alt+cmd+n",
+        "key": "alt+ctrl+n"
+      },
+      {
+        "command": "kairo.focusEdit",
+        "title": "Edit code with natural language",
+        "mac": "cmd+i",
+        "key": "ctrl+i"
+      },
+      {
+        "command": "kairo.exitEditMode",
+        "mac": "escape",
+        "key": "escape",
+        "when": "kairo.inEditMode && editorFocus"
+      },
+      {
+        "command": "kairo.debugTerminal",
+        "mac": "cmd+shift+r",
+        "key": "ctrl+shift+r"
+      },
+      {
+        "command": "kairo.openInNewWindow",
+        "mac": "cmd+k cmd+m",
+        "key": "ctrl+k ctrl+m",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "kairo.toggleTabAutocompleteEnabled",
+        "mac": "cmd+k cmd+a",
+        "key": "ctrl+k ctrl+a",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "kairo.forceAutocomplete",
+        "key": "ctrl+alt+space",
+        "mac": "cmd+alt+space",
+        "when": "editorTextFocus && !editorHasSelection && !editorReadOnly && !inSnippetMode"
+      },
+      {
+        "command": "kairo.applyCodeFromChat",
+        "mac": "alt+a",
+        "key": "alt+a"
+      },
+      {
+        "command": "kairo.toggleNextEditEnabled",
+        "key": "ctrl+k ctrl+n",
+        "mac": "cmd+k cmd+n",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "kairo.nextEditWindow.hideNextEditSuggestion",
+        "key": "escape",
+        "when": "editorTextFocus && nextEditWindowActive && !kairo.jumpDecorationVisible"
+      },
+      {
+        "command": "kairo.nextEditWindow.acceptNextEditSuggestion",
+        "key": "tab",
+        "when": "editorTextFocus && nextEditWindowActive && !kairo.jumpDecorationVisible"
+      },
+      {
+        "command": "kairo.acceptJump",
+        "key": "tab",
+        "when": "editorTextFocus && kairo.jumpDecorationVisible"
+      },
+      {
+        "command": "kairo.rejectJump",
+        "key": "escape",
+        "when": "editorTextFocus && kairo.jumpDecorationVisible"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "kairo.continueSubMenu",
+        "label": "Kairo"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "kairo.focusContinueInput"
+        },
+        {
+          "command": "kairo.focusContinueInputWithoutClear"
+        },
+        {
+          "command": "kairo.debugTerminal"
+        },
+        {
+          "command": "kairo.newSession"
+        },
+        {
+          "command": "kairo.openInNewWindow"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "kairo.explain",
+          "group": "0_akairo@0",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "kairo.writeTests",
+          "group": "0_akairo@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "kairo.review",
+          "group": "0_akairo@2",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "kairo.fix",
+          "group": "0_akairo@3",
+          "when": "editorHasSelection"
+        },
+        {
+          "submenu": "kairo.continueSubMenu",
+          "group": "0_acontinue"
+        }
+      ],
+      "editor/title/run": [
+        {
+          "command": "kairo.rejectDiff",
+          "group": "Continue",
+          "when": "kairo.streamingDiff"
+        }
+      ],
+      "kairo.continueSubMenu": [
+        {
+          "command": "kairo.focusContinueInputWithoutClear",
+          "group": "Continue"
+        },
+        {
+          "command": "kairo.focusEdit",
+          "group": "Continue",
+          "when": "!editorReadonly"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "kairo.selectFilesAsContext",
+          "group": "1_debug@1"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "kairo.newSession",
+          "group": "navigation@1",
+          "when": "view == kairo.continueGUIView"
+        },
+        {
+          "command": "kairo.viewHistory",
+          "group": "navigation@2",
+          "when": "view == kairo.continueGUIView"
+        },
+        {
+          "command": "kairo.openConfigPage",
+          "group": "navigation@4",
+          "when": "view == kairo.continueGUIView"
+        },
+        {
+          "command": "kairo.clearConsole",
+          "group": "navigation@1",
+          "when": "view == kairo.continueConsoleView"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "kairo.newSession",
+          "group": "navigation@1",
+          "when": "activeWebviewPanelId == kairo.continueGUIView"
+        },
+        {
+          "command": "kairo.viewHistory",
+          "group": "navigation@2",
+          "when": "activeWebviewPanelId == kairo.continueGUIView"
+        }
+      ],
+      "terminal/context": [
+        {
+          "command": "kairo.debugTerminal",
+          "group": "navigation@top"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "kairo",
+          "title": "Kairo",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ],
+      "panel": [
+        {
+          "id": "kairoConsole",
+          "title": "Kairo Console",
+          "icon": "$(window)"
+        }
+      ]
+    },
+    "views": {
+      "kairo": [
+        {
+          "type": "webview",
+          "id": "kairo.continueGUIView",
+          "name": "Kairo",
+          "icon": "media/sidebar-icon.svg",
+          "visibility": "visible"
+        }
+      ],
+      "kairoConsole": [
+        {
+          "type": "webview",
+          "id": "kairo.continueConsoleView",
+          "name": "Kairo Console",
+          "icon": "$(window)",
+          "visibility": "visible",
+          "when": "config.kairo.enableConsole"
+        }
+      ]
+    },
+    "jsonValidation": [
+      {
+        "fileMatch": "**/.continue*/config.json",
+        "url": "./config_schema.json"
+      },
+      {
+        "fileMatch": ".continuerc.json",
+        "url": "./continue_rc_schema.json"
+      },
+      {
+        "fileMatch": "**/config.yaml",
+        "url": "./config-yaml-schema.json"
+      }
+    ]
+  },
+  "scripts": {
+    "esbuild-base": "node scripts/esbuild.js",
+    "vscode:prepublish": "npm run esbuild-base -- --minify",
+    "esbuild": "npm run esbuild-base -- --sourcemap",
+    "esbuild-watch": "npm run esbuild-base -- --sourcemap --watch",
+    "esbuild-notify": "npm run esbuild-base -- --sourcemap --notify",
+    "esbuild:visualize": "esbuild-visualizer --metadata ./build/meta.json --filename ./build/stats.html --open",
+    "tsc": "tsc -p ./",
+    "tsc:check": "tsc -p ./ --noEmit",
+    "tsc-watch": "tsc -watch -p ./",
+    "rebuild": "electron-rebuild -v 19.1.8 node-pty",
+    "lint": "eslint src --ext ts",
+    "lint:fix": "eslint . --ext ts --fix",
+    "test": "vitest run",
+    "vitest": "vitest run",
+    "write-build-timestamp": "node scripts/write-build-timestamp.js",
+    "prepackage": "node scripts/prepackage.js",
+    "package": "node scripts/package.js",
+    "package-all": "node scripts/package-all.js",
+    "package:pre-release": "node scripts/package.js --pre-release",
+    "build:rust": "cargo-cp-artifact -ac sync sync.node -- cargo build --manifest-path ../../sync/Cargo.toml --message-format=json-render-diagnostics",
+    "build-debug:rust": "npm run build:rust --",
+    "build-release:rust": "npm run build:rust -- --release",
+    "e2e:compile": "tsc -p ./tsconfig.e2e.json",
+    "e2e:build": "npm --prefix ../../gui run build && npm run package",
+    "e2e:create-storage": "mkdir -p ./e2e/storage",
+    "e2e:get-chromedriver": "extest get-chromedriver --storage ./e2e/storage --code_version 1.95.0",
+    "e2e:get-vscode": "extest get-vscode --storage ./e2e/storage --code_version 1.95.0",
+    "e2e:sign-vscode": "codesign --entitlements entitlements.plist --deep --force -s - './e2e/storage/Visual Studio Code.app'",
+    "e2e:copy-vsix": "chmod +x ./e2e/get-latest-vsix.sh && bash ./e2e/get-latest-vsix.sh",
+    "e2e:install-vsix": "extest install-vsix -f ./e2e/vsix/continue.vsix --extensions_dir ./e2e/.test-extensions --storage ./e2e/storage",
+    "e2e:install-extensions": "extest install-from-marketplace ms-vscode-remote.remote-ssh --extensions_dir ./e2e/.test-extensions --storage ./e2e/storage && extest install-from-marketplace ms-vscode-remote.remote-containers --extensions_dir ./e2e/.test-extensions --storage ./e2e/storage && extest install-from-marketplace ms-vscode-remote.remote-wsl --extensions_dir ./e2e/.test-extensions --storage ./e2e/storage",
+    "e2e:test": "NODE_ENV=e2e extest run-tests ${TEST_FILE:-'./e2e/_output/tests/*.test.js'} --code_settings settings.json --extensions_dir ./e2e/.test-extensions --storage ./e2e/storage",
+    "e2e:clean": "rm -rf ./e2e/_output ./e2e/storage",
+    "e2e:all": "npm run e2e:build && npm run e2e:compile && npm run e2e:create-storage && npm run e2e:get-chromedriver && npm run e2e:get-vscode && npm run e2e:sign-vscode && npm run e2e:copy-vsix && npm run e2e:install-vsix && npm run e2e:install-extensions && CONTINUE_GLOBAL_DIR=e2e/test-continue npm run e2e:test && npm run e2e:clean",
+    "e2e:all-non-mac": "npm run e2e:build && npm run e2e:compile && npm run e2e:create-storage && npm run e2e:get-chromedriver && npm run e2e:get-vscode && npm run e2e:copy-vsix && npm run e2e:install-vsix && npm run e2e:install-extensions && CONTINUE_GLOBAL_DIR=e2e/test-continue npm run e2e:test && npm run e2e:clean",
+    "e2e:recompile-extension": "npm run package && npm run e2e:compile && npm run e2e:copy-vsix && npm run e2e:install-vsix && npm run e2e:install-extensions && CONTINUE_GLOBAL_DIR=e2e/test-continue npm run e2e:test && npm run e2e:clean",
+    "e2e:rebuild-gui": "rm -rf gui && cp -r ../../gui/dist gui && npm run package && npm run e2e:copy-vsix && npm run e2e:install-vsix && npm run e2e:install-extensions && CONTINUE_GLOBAL_DIR=e2e/test-continue npm run e2e:test && npm run e2e:clean",
+    "e2e:quick": "npm run e2e:compile && CONTINUE_GLOBAL_DIR=e2e/test-continue npm run e2e:test && npm run e2e:clean",
+    "e2e:ci:download": "npm run e2e:create-storage && npm run e2e:get-chromedriver && npm run e2e:get-vscode",
+    "e2e:ci:run": "npm run e2e:compile && npm run e2e:copy-vsix && npm run e2e:install-vsix && npm run e2e:install-extensions && CONTINUE_GLOBAL_DIR=e2e/test-continue npm run e2e:test",
+    "e2e:ci:run-yaml": "npm run e2e:compile && npm run e2e:copy-vsix && npm run e2e:install-vsix && npm run e2e:install-extensions && CONTINUE_GLOBAL_DIR=e2e/test-continue-yaml npm run e2e:test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "1.6.4",
+    "@nestjs/common": "^11.0.16",
+    "@openapitools/openapi-generator-cli": "^2.23.1",
+    "@types/chai": "^5.0.1",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/follow-redirects": "^1.14.4",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "16.x",
+    "@types/node-fetch": "^2.6.12",
+    "@types/react-dom": "^18.2.4",
+    "@types/request": "^2.48.8",
+    "@types/uuid": "^10.0.0",
+    "@types/vscode": "1.70",
+    "@types/ws": "^8.5.4",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@vscode/vsce": "^2.22.0",
+    "cargo-cp-artifact": "^0.1",
+    "chai": "^4.5.0",
+    "esbuild": "^0.25.0",
+    "esbuild-visualizer": "^0.6.0",
+    "eslint": "^8.28.0",
+    "json-schema-to-typescript": "^12.0.0",
+    "ovsx": "^0.8.3",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.6.3",
+    "vite": "^4.5.14",
+    "vscode-extension-tester": "^8.14.1"
+  },
+  "dependencies": {
+    "@continuedev/config-types": "file:../../packages/config-types",
+    "@continuedev/fetch": "file:../../packages/fetch",
+    "@electron/rebuild": "^4.0.3",
+    "@reduxjs/toolkit": "^1.9.3",
+    "@vscode/ripgrep": "^1.15.9",
+    "axios": "^1.13.1",
+    "core": "file:../../core",
+    "cors": "^2.8.5",
+    "dbinfoz": "^0.14.0",
+    "diff": "^8.0.4",
+    "downshift": "^7.6.0",
+    "express": "^4.18.2",
+    "fkill": "^8.1.0",
+    "follow-redirects": "^1.15.4",
+    "handlebars": "^4.7.8",
+    "highlight.js": "^11.7.0",
+    "highlightable": "^1.3.0-beta.0",
+    "http-proxy": "^1.18.1",
+    "http-proxy-agent": "^7.0.0",
+    "http-proxy-middleware": "^2.0.9",
+    "https-proxy-agent": "^7.0.2",
+    "ignore": "^5.3.0",
+    "jsdom": "^24.0.0",
+    "lru-cache": "^11.2.4",
+    "minisearch": "^7.0.0",
+    "mocha": "^11.7.5",
+    "monaco-editor": "^0.53.0",
+    "monaco-vscode-textmate-theme-converter": "^0.1.7",
+    "ncp": "^2.0.0",
+    "node-fetch": "^3.3.2",
+    "node-machine-id": "^1.1.12",
+    "react-markdown": "^8.0.7",
+    "react-redux": "^8.0.5",
+    "read-last-lines": "^1.8.0",
+    "socket.io-client": "^4.7.2",
+    "strip-ansi": "^7.1.0",
+    "svg-builder": "^2.0.0",
+    "systeminformation": "^5.30.8",
+    "tailwindcss": "^3.3.2",
+    "undici": "^6.24.0",
+    "uuid": "^9.0.1",
+    "uuidv4": "^6.2.13",
+    "vectordb": "0.4.20",
+    "vitest": "^3.1.4",
+    "vscode-languageclient": "^8.0.2",
+    "ws": "^8.19.0",
+    "yarn": "^1.22.21"
+  },
+  "overrides": {
+    "vitest": {
+      "@types/node": "^16.18.119"
+    },
+    "mocha": {
+      "serialize-javascript": "^7.0.5"
+    },
+    "diff": "$diff",
+    "picomatch": "^4.0.2",
+    "rollup": "^4.34.9",
+    "vite": {
+      "esbuild": "^0.25.0"
+    },
+    "tar": "^7.5.13",
+    "undici-types@~7.18.0": "7.18.1"
+  }
+}

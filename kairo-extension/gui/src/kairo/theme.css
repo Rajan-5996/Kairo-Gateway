@@ -1,0 +1,58 @@
+/* The Kairo app's dark theme, used whatever theme VS Code has. !important beats VS Code's own values. */
+html,
+body {
+  color-scheme: dark;
+  --vscode-sideBar-background: #0e0a14 !important;
+  --vscode-editor-background: #0e0a14 !important;
+  --vscode-panel-background: #0e0a14 !important;
+  --vscode-sideBar-foreground: #f7f4fb !important;
+  --vscode-editor-foreground: #f7f4fb !important;
+  --vscode-panel-foreground: #f7f4fb !important;
+  --vscode-button-background: #b98ae6 !important;
+  --vscode-button-foreground: #160b22 !important;
+  --vscode-button-hoverBackground: #c9a3ee !important;
+  --vscode-button-secondaryBackground: #1e1629 !important;
+  --vscode-button-secondaryForeground: #f7f4fb !important;
+  --vscode-button-secondaryHoverBackground: #291d38 !important;
+  --vscode-sideBar-border: #2e2340 !important;
+  --vscode-panel-border: #2e2340 !important;
+  --vscode-focusBorder: #b98ae6 !important;
+  --vscode-commandCenter-background: #17111f !important;
+  --vscode-commandCenter-foreground: #f7f4fb !important;
+  --vscode-commandCenter-inactiveBorder: #2e2340 !important;
+  --vscode-commandCenter-activeBorder: #b98ae6 !important;
+  --vscode-descriptionForeground: #a79bb8 !important;
+  --vscode-list-deemphasizedForeground: #a79bb8 !important;
+  --vscode-input-background: #17111f !important;
+  --vscode-input-foreground: #f7f4fb !important;
+  --vscode-input-border: #2e2340 !important;
+  --vscode-input-placeholderForeground: #a79bb8 !important;
+  --vscode-tree-tableOddRowsBackground: #1e1629 !important;
+  --vscode-badge-background: #291d38 !important;
+  --vscode-badge-foreground: #f7f4fb !important;
+  --vscode-charts-blue: #b98ae6 !important;
+  --vscode-notebookStatusRunningIcon-foreground: #b98ae6 !important;
+  --vscode-notebookStatusSuccessIcon-foreground: #35c98a !important;
+  --vscode-testing-iconPassed: #35c98a !important;
+  --vscode-gitDecoration-addedResourceForeground: #35c98a !important;
+  --vscode-charts-green: #35c98a !important;
+  --vscode-editorWarning-foreground: #e9b45b !important;
+  --vscode-list-warningForeground: #e9b45b !important;
+  --vscode-editorError-foreground: #ef6464 !important;
+  --vscode-list-errorForeground: #ef6464 !important;
+  --vscode-textLink-foreground: #b98ae6 !important;
+  --vscode-terminal-ansiGreen: #35c98a !important;
+  --vscode-textCodeBlock-background: #17111f !important;
+  --vscode-tab-activeBorderTop: #b98ae6 !important;
+  --vscode-editor-findMatchBackground: #b98ae640 !important;
+  --vscode-editor-findMatchHighlightBackground: #e9b45b40 !important;
+  --vscode-list-hoverBackground: #291d38 !important;
+  --vscode-list-activeSelectionBackground: #291d38 !important;
+  --vscode-list-activeSelectionForeground: #f7f4fb !important;
+  --vscode-font-family: Inter, "Segoe UI", system-ui, sans-serif !important;
+}
+
+/* The app's corner radius. */
+button {
+  border-radius: 0.375rem;
+}

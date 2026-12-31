@@ -1,0 +1,3 @@
+Kairo is based on Continue 2.0.0 (https://github.com/continuedev/continue),
+Copyright Continue Dev, Inc., licensed under the Apache License 2.0 (see LICENSE).
+Modified: renamed to Kairo; added Kairo auto setup, approval modes and shortcut commands.
