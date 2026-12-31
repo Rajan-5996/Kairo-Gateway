@@ -8,6 +8,11 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: kairo-app
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/kairo-app/src-tauri/target
     steps:
       - uses: actions/checkout@v4
 
@@ -19,12 +24,13 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+          cache-dependency-path: kairo-app/pnpm-lock.yaml
 
       - uses: dtolnay/rust-toolchain@stable
 
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: src-tauri
+          workspaces: kairo-app/src-tauri
 
       - run: pnpm install --frozen-lockfile
 
