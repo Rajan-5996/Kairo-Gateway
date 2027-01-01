@@ -18,6 +18,9 @@ describe("buildConfig", () => {
     expect(local.name).toBe("Kairo Local (on this computer)");
     expect(local.defaultCompletionOptions.contextLength).toBe(32768);
   });
+  it("offers the on-device model even when the app does not list it", () =>
+    expect(YAML.parse(buildConfig(["domo-chat-model"], "k")).models.map((m: any) => m.model))
+      .toEqual(["domo-chat-model", "kairo-local"]));
   it("adds one autocomplete and one embedding model", () => {
     expect(models.filter((m: any) => m.roles.includes("autocomplete"))).toHaveLength(1);
     expect(models.filter((m: any) => m.roles.includes("embed"))).toHaveLength(1);

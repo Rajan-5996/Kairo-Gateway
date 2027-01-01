@@ -6,7 +6,7 @@ export const MARKER = "# Written by Kairo. It is rebuilt at startup.";
 
 const AUTOCOMPLETE_MODEL = "GPT-5.4 nano";
 const EMBEDDING_MODEL = "domo-embedding-model";
-// Runs on the user's computer. Listed once it is downloaded in the app.
+// Runs on the user's computer. Always offered; the app says what to do if it is not ready.
 const LOCAL_MODEL = "kairo-local";
 const NAMES: Record<string, string> = {
   "domo-chat-model": "Kairo (selected in app)",
@@ -24,6 +24,7 @@ export function buildConfig(ids: string[], apiKey: string): string {
     requestOptions: { headers: { "X-Kairo-Client": "continue" } },
   };
   const chat = ids.filter((id) => !/embed/i.test(id) && !BROKEN.has(id));
+  if (!chat.includes(LOCAL_MODEL)) chat.push(LOCAL_MODEL);
   const models: object[] = chat.map((id) => ({
     name: NAMES[id] ?? id,
     ...shared,
