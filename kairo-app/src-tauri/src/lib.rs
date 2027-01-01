@@ -3,6 +3,7 @@ mod commands;
 mod connection;
 mod domo;
 mod gateway;
+mod local;
 mod logger;
 mod models;
 mod stats;
@@ -28,6 +29,8 @@ pub fn run() {
             Some(vec![background::HIDDEN_ARG]),
         ))
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_dialog::init())
+        .manage(local::Local::default())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
             let folder = app.path().app_data_dir()?;
@@ -42,7 +45,8 @@ pub fn run() {
             app.manage(store.clone());
             app.manage(stats::Started(chrono::Local::now()));
             updater::watch(app.handle().clone(), store.clone());
-            tauri::async_runtime::spawn(gateway::serve(store));
+            let models = local::default_folder(app.handle())?;
+            tauri::async_runtime::spawn(gateway::serve(store, models));
             background::setup(app)?;
             Ok(())
         })
@@ -73,8 +77,21 @@ pub fn run() {
             updater::update_settings,
             updater::set_auto_update,
             updater::check_for_update,
-            updater::install_update
+            updater::install_update,
+            local::local_status,
+            local::local_free_space,
+            local::local_pick_folder,
+            local::local_download,
+            local::local_cancel,
+            local::local_start,
+            local::local_stop
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running tauri application");
+        .build(tauri::generate_context!())
+        .expect("error while running tauri application")
+        .run(|app, event| {
+            // llama-server is a separate process and would outlive Kairo.
+            if let tauri::RunEvent::Exit = event {
+                app.state::<local::Local>().stop();
+            }
+        });
 }

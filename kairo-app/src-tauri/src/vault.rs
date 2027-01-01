@@ -29,6 +29,9 @@ pub struct Data {
     pub selected_embedding_model: String,
     #[serde(rename = "auto-update", default)]
     pub auto_update: Option<bool>,
+    /// Where the on-device model is kept. Empty means the default folder.
+    #[serde(rename = "local-model-folder", default)]
+    pub local_model_folder: String,
 }
 
 const DEFAULT_MODEL: &str = "DomoGPT - Large v2.2";
