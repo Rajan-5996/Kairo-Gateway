@@ -10,17 +10,26 @@ use std::{
 
 use serde::Serialize;
 use serde_json::json;
-use tauri::{AppHandle, State};
+use tauri::{AppHandle, Manager, State};
 use tauri_plugin_updater::{Update, UpdaterExt};
 
-use crate::{logger, vault::Vault};
+use crate::{local::Local, logger, vault::Vault};
 
 const CHECK_EVERY: Duration = Duration::from_secs(6 * 60 * 60);
 
 static INSTALLING: AtomicBool = AtomicBool::new(false);
 
 async fn find(app: &AppHandle) -> Result<Option<Update>, String> {
-    let updater = app.updater().map_err(|e| e.to_string())?;
+    let handle = app.clone();
+    let updater = app
+        .updater_builder()
+        // The installer ends Kairo at once, so the model server is stopped here.
+        .on_before_exit(move || {
+            handle.state::<Local>().stop();
+            handle.cleanup_before_exit();
+        })
+        .build()
+        .map_err(|e| e.to_string())?;
     updater.check().await.map_err(|e| e.to_string())
 }
 

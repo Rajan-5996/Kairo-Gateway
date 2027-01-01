@@ -9,6 +9,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { CopyButton, EmptyState, Field, Hint, Pill } from "@/gateway/shared";
 import { cn } from "@/lib/utils";
+import LocalModel from "./LocalModel";
 import { NO_AUTOCOMPLETE, RATINGS, type Category, type Details, type Model } from "./catalog";
 
 const DomoLogo = () => <img src="/domo.svg" alt="Domo logo" className="size-9 shrink-0 rounded-lg" />;
@@ -92,56 +93,61 @@ export default function ModelGarden() {
     );
   };
   const [selected, setSelected] = useState<Model | null>(null);
-  const [tab, setTab] = useState<Category>("coding");
-  const inTab = all.filter((m) => m.categories.includes(tab));
+  const [tab, setTab] = useState<Category | "local">("coding");
+  const inTab = all.filter((m) => tab !== "local" && m.categories.includes(tab));
   const models = inTab.filter(
     (m) => `${m.name} ${m.summary}`.toLowerCase().includes(query.trim().toLowerCase()),
   );
 
   return (
     <div className="space-y-4">
-      <Tabs value={tab} onValueChange={(value) => setTab(value as Category)}>
+      <Tabs value={tab} onValueChange={(value) => setTab(value as Category | "local")}>
         <TabsList>
           {TABS.map((t) => <TabsTrigger key={t} value={t}>{LABELS[t]} models</TabsTrigger>)}
+          <TabsTrigger value="local">Kairo models</TabsTrigger>
         </TabsList>
       </Tabs>
-      <div className="relative">
-        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-        <Input className="h-10 bg-card pl-9" aria-label="Search models" placeholder="Search models by name or use" value={query} onChange={(e) => setQuery(e.target.value)} />
-      </div>
-      <p className="text-xs text-muted-foreground">{models.length} of {inTab.length} models</p>
+      {tab === "local" ? <LocalModel /> : (
+        <>
+          <div className="relative">
+            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input className="h-10 bg-card pl-9" aria-label="Search models" placeholder="Search models by name or use" value={query} onChange={(e) => setQuery(e.target.value)} />
+          </div>
+          <p className="text-xs text-muted-foreground">{models.length} of {inTab.length} models</p>
 
-      {models.length === 0 ? (
-        <Card><EmptyState title="No models found" message="Try another search." /></Card>
-      ) : (
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {models.map((m) => (
-            <Card key={m.name} className={cn("relative cursor-pointer gap-3 px-4 py-4 transition-colors hover:border-primary/50", isActive(m.name) && "border-primary ring-1 ring-primary")} onClick={() => setSelected(m)}>
-              <Hint label={isActive(m.name) ? "Selected model" : "Use this model"}>
-                <Button
-                  variant={isActive(m.name) ? "default" : "outline"}
-                  size="icon-xs"
-                  className={cn("absolute top-3 right-3 rounded-full", !isActive(m.name) && "text-muted-foreground/40")}
-                  aria-label={`Use ${m.name}`}
-                  aria-pressed={isActive(m.name)}
-                  onClick={(e) => { e.stopPropagation(); choose(m); }}
-                >
-                  <Check />
-                </Button>
-              </Hint>
-              <div className="flex items-center gap-3 pr-8">
-                <DomoLogo />
-                <div>
-                  <Button variant="link" className="h-auto p-0 text-sm text-foreground">{m.name}</Button>
-                </div>
-              </div>
-              <p className="flex-1 text-xs text-muted-foreground">{m.summary}</p>
-              {m.vectorSize && <p className="font-mono text-xs">{m.vectorSize.toLocaleString()}-number vectors</p>}
-              <Rating name={m.name} />
-              <Tags model={m} />
-            </Card>
-          ))}
-        </div>
+          {models.length === 0 ? (
+            <Card><EmptyState title="No models found" message="Try another search." /></Card>
+          ) : (
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {models.map((m) => (
+                <Card key={m.name} className={cn("relative cursor-pointer gap-3 px-4 py-4 transition-colors hover:border-primary/50", isActive(m.name) && "border-primary ring-1 ring-primary")} onClick={() => setSelected(m)}>
+                  <Hint label={isActive(m.name) ? "Selected model" : "Use this model"}>
+                    <Button
+                      variant={isActive(m.name) ? "default" : "outline"}
+                      size="icon-xs"
+                      className={cn("absolute top-3 right-3 rounded-full", !isActive(m.name) && "text-muted-foreground/40")}
+                      aria-label={`Use ${m.name}`}
+                      aria-pressed={isActive(m.name)}
+                      onClick={(e) => { e.stopPropagation(); choose(m); }}
+                    >
+                      <Check />
+                    </Button>
+                  </Hint>
+                  <div className="flex items-center gap-3 pr-8">
+                    <DomoLogo />
+                    <div>
+                      <Button variant="link" className="h-auto p-0 text-sm text-foreground">{m.name}</Button>
+                    </div>
+                  </div>
+                  <p className="flex-1 text-xs text-muted-foreground">{m.summary}</p>
+                  {m.vectorSize && <p className="font-mono text-xs">{m.vectorSize.toLocaleString()}-number vectors</p>}
+                  <Rating name={m.name} />
+                  <Tags model={m} />
+                </Card>
+              ))}
+            </div>
+          )}
+        </>
       )}
 
       <Sheet open={!!selected} onOpenChange={(open) => !open && setSelected(null)}>
