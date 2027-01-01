@@ -12,14 +12,14 @@ export default function Logs() {
   const stats = useStats(undefined, 1000);
   const rows = (stats?.recent ?? []).filter(
     (r) =>
-      `${r.client} ${r.endpoint} ${r.id}`.toLowerCase().includes(query.toLowerCase()) &&
+      `${r.client} ${r.endpoint} ${r.model} ${r.id}`.toLowerCase().includes(query.toLowerCase()) &&
       (method === "all" || r.method === method) &&
       (result === "all" || (result === "ok") === r.status < 400),
   );
   return (
     <Panel title="Request log" description="The latest gateway requests. Select a row for details.">
       <div className="mb-3 flex flex-wrap gap-2">
-        <Input className="h-9 w-60" placeholder="Search client, endpoint or ID" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <Input className="h-9 w-60" placeholder="Search client, model or endpoint" value={query} onChange={(e) => setQuery(e.target.value)} />
         <Select value={method} onValueChange={setMethod}>
           <SelectTrigger className="w-36" aria-label="Method"><SelectValue /></SelectTrigger>
           <SelectContent>

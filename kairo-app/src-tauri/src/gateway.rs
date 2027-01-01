@@ -2,7 +2,7 @@ use std::{
     convert::Infallible,
     path::PathBuf,
     sync::{
-        Arc,
+        Arc, OnceLock,
         atomic::{AtomicBool, Ordering},
     },
     time::{Duration, Instant},
@@ -33,6 +33,16 @@ use serde_json::{Value, json};
 
 #[derive(Clone)]
 struct RequestId(String);
+
+/// The model a request ended up using, filled in by its handler for the request log.
+#[derive(Clone, Default)]
+struct Used(Arc<OnceLock<String>>);
+
+impl Used {
+    fn set(&self, model: &str) {
+        let _ = self.0.set(model.to_string());
+    }
+}
 
 /// Continue.dev must send this header (requestOptions.headers in its config).
 const CLIENT_HEADER: &str = "x-kairo-client";
@@ -101,6 +111,8 @@ fn router(store: Arc<Vault>, models: PathBuf) -> Router {
                     .and_then(|v| v.strip_prefix("Bearer "))
                     .and_then(|secret| store.find_key(secret));
                 let (key_id, key_name) = key.clone().unzip();
+                let used = Used::default();
+                req.extensions_mut().insert(used.clone());
                 let response = if !from_continue(req.headers()) {
                     logger::write("client_rejected", json!({ "requestId": id }));
                     error(StatusCode::FORBIDDEN, "client_not_allowed", "Only Continue.dev may use this gateway")
@@ -118,6 +130,7 @@ fn router(store: Arc<Vault>, models: PathBuf) -> Router {
                     "keyId": key_id,
                     "path": path,
                     "status": response.status().as_u16(),
+                    "model": used.0.get(),
                     "ms": started.elapsed().as_millis() as u64,
                 }));
                 response
@@ -181,6 +194,7 @@ enum Input {
 async fn embeddings(
     State(domo): State<DomoClient>,
     Extension(store): Extension<Arc<Vault>>,
+    Extension(used): Extension<Used>,
     Json(req): Json<EmbeddingRequest>,
 ) -> Response {
     // The alias follows the Model Garden selection; a listed name picks that model.
@@ -194,6 +208,7 @@ async fn embeddings(
     } else {
         return unknown_model();
     };
+    used.set(&model);
     if req.encoding_format.is_some_and(|f| f != "float") {
         return error(StatusCode::BAD_REQUEST, "unsupported_value", "Only encoding_format \"float\" is supported");
     }
@@ -259,6 +274,7 @@ async fn completions(
     State(domo): State<DomoClient>,
     Extension(store): Extension<Arc<Vault>>,
     Extension(RequestId(request_id)): Extension<RequestId>,
+    Extension(used): Extension<Used>,
     Json(req): Json<CompletionRequest>,
 ) -> Response {
     let model = if req.model == DomoClient::CHAT_MODEL {
@@ -271,6 +287,7 @@ async fn completions(
     } else {
         return unknown_model();
     };
+    used.set(&model);
     let (prefix, suffix) = split_prompt(&req.prompt, req.suffix);
     let reply = match domo.complete(&model, &prefix, &suffix, req.max_tokens.unwrap_or(256)).await {
         Ok(reply) => reply,
@@ -316,9 +333,11 @@ async fn chat_completions(
     State(domo): State<DomoClient>,
     Extension(store): Extension<Arc<Vault>>,
     Extension(RequestId(request_id)): Extension<RequestId>,
+    Extension(used): Extension<Used>,
     Json(body): Json<Value>,
 ) -> Response {
     if body["model"] == local::MODEL_ID {
+        used.set(local::MODEL_ID);
         return on_device(&request_id, &body).await;
     }
     let req = match ChatRequest::deserialize(&body) {
@@ -342,6 +361,7 @@ async fn chat_completions(
         req.model.clone()
     };
 
+    used.set(&model);
     logger::write("chat_started", json!({
         "requestId": request_id,
         "model": model,

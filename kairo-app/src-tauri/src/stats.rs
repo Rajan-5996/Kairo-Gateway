@@ -22,6 +22,8 @@ pub struct Request {
     client: String,
     method: String,
     endpoint: String,
+    /// Empty for requests that use no model.
+    model: String,
     status: u64,
     ms: u64,
 }
@@ -53,6 +55,13 @@ pub fn gateway_stats(store: State<Arc<Vault>>, key_id: Option<String>, limit: Op
         .iter()
         .filter(|e| e["event"] == "request_received")
         .map(|e| (text(e, "requestId"), text(e, "method")))
+        .collect();
+
+    // Any event of a request may name the model; older logs have it only on chat and completion events.
+    let models: HashMap<String, String> = entries
+        .iter()
+        .filter(|e| e["model"].is_string())
+        .map(|e| (text(e, "requestId"), text(e, "model")))
         .collect();
 
     let now = Local::now();
@@ -105,6 +114,7 @@ pub fn gateway_stats(store: State<Arc<Vault>>, key_id: Option<String>, limit: Op
                 time: shown,
                 client: key_id.and_then(|k| names.get(k).cloned()).unwrap_or_else(|| "Unknown key".into()),
                 endpoint: text(entry, "path"),
+                model: models.get(&id).cloned().unwrap_or_default(),
                 status,
                 ms: entry["ms"].as_u64().unwrap_or_default(),
                 id,

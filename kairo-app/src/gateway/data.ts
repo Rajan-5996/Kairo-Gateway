@@ -6,6 +6,7 @@ export type GatewayRequest = {
   client: string;
   method: "GET" | "POST";
   endpoint: string;
+  model: string;
   status: number;
   ms: number;
 };

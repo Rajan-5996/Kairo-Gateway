@@ -122,6 +122,9 @@ export function EmptyState({ title, message }: { title: string; message: string 
   );
 }
 
+// The on-device model is logged by its ID.
+const modelName = (model: string) => (model === "kairo-local" ? "Kairo Local" : model || "—");
+
 export function RequestTable({ rows }: { rows: GatewayRequest[] }) {
   const [selected, setSelected] = useState<GatewayRequest | null>(null);
   if (!rows.length) return <EmptyState title="No requests to show" message="Requests made to the gateway appear here." />;
@@ -130,7 +133,7 @@ export function RequestTable({ rows }: { rows: GatewayRequest[] }) {
       <Table className="text-xs">
         <TableHeader>
           <TableRow>
-            {["Timestamp", "Client", "Method", "Endpoint", "Status", "Time"].map((h) => <TableHead key={h}>{h}</TableHead>)}
+            {["Timestamp", "Client", "Method", "Endpoint", "Model", "Status", "Time"].map((h) => <TableHead key={h}>{h}</TableHead>)}
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -142,6 +145,7 @@ export function RequestTable({ rows }: { rows: GatewayRequest[] }) {
               <TableCell>{r.client}</TableCell>
               <TableCell><MethodBadge method={r.method} /></TableCell>
               <TableCell className="font-mono">{r.endpoint}</TableCell>
+              <TableCell>{modelName(r.model)}</TableCell>
               <TableCell><StatusCode status={r.status} /></TableCell>
               <TableCell className="font-mono text-muted-foreground">{r.ms}ms</TableCell>
             </TableRow>
@@ -162,6 +166,7 @@ export function RequestTable({ rows }: { rows: GatewayRequest[] }) {
                 <Field label="Client">{selected.client}</Field>
                 <Field label="Method"><MethodBadge method={selected.method} /></Field>
                 <Field label="Endpoint"><span className="font-mono text-xs break-all">{selected.endpoint}</span></Field>
+                <Field label="Model">{modelName(selected.model)}</Field>
                 <Field label="Status"><StatusCode status={selected.status} /></Field>
                 <Field label="Response time"><span className="font-mono">{selected.ms}ms</span></Field>
               </div>

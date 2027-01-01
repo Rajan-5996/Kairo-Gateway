@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { CopyButton, Pill } from "@/gateway/shared";
+import Rating from "./Rating";
 
 // Matches the Status struct in src-tauri/src/local.rs.
 type Status = {
@@ -82,6 +83,7 @@ export default function LocalModel() {
         <p className="text-xs text-muted-foreground">
           A coding helper that runs on this computer, so your code stays here. Best for small, focused tasks. Needs 16 GB of memory.
         </p>
+        <Rating name="Kairo Local" />
 
         {downloading && (
           <div className="space-y-1">

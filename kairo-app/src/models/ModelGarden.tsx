@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { Check, Search, Star } from "lucide-react";
+import { Check, Search } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -10,7 +10,8 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { CopyButton, EmptyState, Field, Hint, Pill } from "@/gateway/shared";
 import { cn } from "@/lib/utils";
 import LocalModel from "./LocalModel";
-import { NO_AUTOCOMPLETE, RATINGS, type Category, type Details, type Model } from "./catalog";
+import Rating from "./Rating";
+import { NO_AUTOCOMPLETE, type Category, type Details, type Model } from "./catalog";
 
 const DomoLogo = () => <img src="/domo.svg" alt="Domo logo" className="size-9 shrink-0 rounded-lg" />;
 
@@ -40,17 +41,6 @@ function facts(model: Model, info?: Details) {
     ["Largest document", megabytes(can?.content?.maxDocumentSizeMb)],
   ];
   return rows.filter(([, value]) => value);
-}
-
-function Rating({ name }: { name: string }) {
-  const stars = RATINGS[name];
-  if (!stars) return null;
-  return (
-    <p className="flex items-center gap-0.5" aria-label={`${stars} out of 5 stars`}>
-      {[1, 2, 3, 4, 5].map((n) => <Star key={n} className={cn("size-3.5", n <= stars ? "fill-warning text-warning" : "text-muted-foreground/40")} />)}
-      <span className="ml-1 text-xs text-muted-foreground">from our tests</span>
-    </p>
-  );
 }
 
 const Tags = ({ model }: { model: Model }) => (

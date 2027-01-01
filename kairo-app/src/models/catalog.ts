@@ -29,7 +29,9 @@ export const NO_AUTOCOMPLETE = new Set(["Gemini 3.5 Flash"]);
 // Our own stars out of 5, from a small test on 2026-12-31, not a public benchmark.
 // Chat: 11 tasks (reasoning, code, SQL, security, tool use and so on), two runs each.
 // Embedding: 12 search questions. A difference of one star can be chance.
+// Kairo Local: a separate set of 12 coding tasks, two runs each, on 2027-01-01: 12 of 24 correct, 3 partly.
 export const RATINGS: Record<string, number> = {
+  "Kairo Local": 2,
   "DomoGPT - Large v2.2": 5,
   "DomoGPT - Medium v3": 5,
   "Gemini 3.7 Flash": 5,
