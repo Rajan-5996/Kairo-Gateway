@@ -196,7 +196,11 @@ export class CodebaseIndexer {
 
     const indexes: CodebaseIndex[] = [];
     // not parallelizing to avoid race conditions in sqlite
-    for (const indexType of indexTypesToBuild) {
+    // Full-text search reads the table that chunking creates, so chunk first.
+    const ordered = [...indexTypesToBuild].sort(
+      (a, b) => Number(b === "chunk") - Number(a === "chunk"),
+    );
+    for (const indexType of ordered) {
       if (indexType && indexType in indexTypeToIndexerMapping) {
         const index = await indexTypeToIndexerMapping[indexType]();
         if (index) {

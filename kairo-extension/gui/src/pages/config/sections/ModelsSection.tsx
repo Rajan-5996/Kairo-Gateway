@@ -1,8 +1,8 @@
 import { ModelRole } from "@continuedev/config-yaml";
 import { ModelDescription } from "core";
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import Shortcut from "../../../components/gui/Shortcut";
-import { Card, Divider, Toggle } from "../../../components/ui";
+import { Card, Divider } from "../../../components/ui";
 import { useAuth } from "../../../context/Auth";
 import { IdeMessengerContext } from "../../../context/IdeMessenger";
 import { AddModelForm } from "../../../forms/AddModelForm";
@@ -37,7 +37,6 @@ export function ModelsSection() {
   const config = useAppSelector((state) => state.config.config);
   const jetbrains = isJetBrains();
   const metaKey = getMetaKeyLabel();
-  const [showAdditionalRoles, setShowAdditionalRoles] = useState(false);
 
   function handleRoleUpdate(role: ModelRole, model: ModelDescription | null) {
     if (!model) {
@@ -52,7 +51,6 @@ export function ModelsSection() {
       }),
     );
   }
-
 
   function handleAddModel() {
     dispatch(setShowDialog(true));
@@ -69,9 +67,7 @@ export function ModelsSection() {
 
   return (
     <div className="space-y-4">
-      <ConfigHeader
-        title="Models"
-      />
+      <ConfigHeader title="Models" />
 
       <Card>
         <ModelRoleRow
@@ -160,51 +156,30 @@ export function ModelsSection() {
             />
           </>
         )}
-      </Card>
 
-      <Card>
-        <Toggle
-          isOpen={showAdditionalRoles}
-          onToggle={() => setShowAdditionalRoles(!showAdditionalRoles)}
-          title="Additional model roles"
-          subtitle="Apply, Embed, Rerank"
-        >
-          <div className="flex flex-col">
-            <ModelRoleRow
-              role="apply"
-              displayName="Apply"
-              description="Used to apply generated codeblocks to files"
-              models={config.modelsByRole.apply}
-              selectedModel={config.selectedModelByRole.apply ?? undefined}
-              onSelect={(model) => handleRoleUpdate("apply", model)}
-              setupURL="https://docs.continue.dev/customize/model-roles/apply"
-            />
+        <Divider />
 
-            <Divider />
+        <ModelRoleRow
+          role="apply"
+          displayName="Apply"
+          description="Used to apply generated codeblocks to files"
+          models={config.modelsByRole.apply}
+          selectedModel={config.selectedModelByRole.apply ?? undefined}
+          onSelect={(model) => handleRoleUpdate("apply", model)}
+          setupURL="https://docs.continue.dev/customize/model-roles/apply"
+        />
 
-            <ModelRoleRow
-              role="embed"
-              displayName="Embed"
-              description="Used to generate and query embeddings for the @codebase and @docs context providers"
-              models={config.modelsByRole.embed}
-              selectedModel={config.selectedModelByRole.embed ?? undefined}
-              onSelect={(model) => handleRoleUpdate("embed", model)}
-              setupURL="https://docs.continue.dev/customize/model-roles/embeddings"
-            />
+        <Divider />
 
-            <Divider />
-
-            <ModelRoleRow
-              role="rerank"
-              displayName="Rerank"
-              description="Used for reranking results from the @codebase and @docs context providers"
-              models={config.modelsByRole.rerank}
-              selectedModel={config.selectedModelByRole.rerank ?? undefined}
-              onSelect={(model) => handleRoleUpdate("rerank", model)}
-              setupURL="https://docs.continue.dev/customize/model-roles/reranking"
-            />
-          </div>
-        </Toggle>
+        <ModelRoleRow
+          role="embed"
+          displayName="Embed"
+          description="Used to generate and query embeddings for the @codebase and @docs context providers"
+          models={config.modelsByRole.embed}
+          selectedModel={config.selectedModelByRole.embed ?? undefined}
+          onSelect={(model) => handleRoleUpdate("embed", model)}
+          setupURL="https://docs.continue.dev/customize/model-roles/embeddings"
+        />
       </Card>
     </div>
   );

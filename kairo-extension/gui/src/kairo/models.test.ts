@@ -15,5 +15,7 @@ describe("fitsMode", () => {
   it("offers the app's own choice everywhere", () => {
     expect(fitsMode("domo-chat-model", "agent")).toBe(true);
     expect(fitsMode("domo-chat-model", "chat")).toBe(true);
+    expect(fitsMode("kairo-local", "agent")).toBe(true);
+    expect(fitsMode("kairo-local", "chat")).toBe(true);
   });
 });

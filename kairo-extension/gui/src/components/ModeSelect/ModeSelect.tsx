@@ -5,8 +5,9 @@ import {
   InformationCircleIcon,
 } from "@heroicons/react/24/outline";
 import { MessageModes } from "core";
-import { isRecommendedAgentModel } from "core/llm/toolSupport";
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { IdeMessengerContext } from "../../context/IdeMessenger";
+import { fitsMode } from "../../kairo/models";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import { selectSelectedChatModel } from "../../redux/slices/configSlice";
 import { setMode } from "../../redux/slices/sessionSlice";
@@ -21,12 +22,21 @@ export function ModeSelect() {
   const mode = useAppSelector((store) => store.session.mode);
   const selectedModel = useAppSelector(selectSelectedChatModel);
 
-  const isGoodAtAgentMode = useMemo(() => {
-    if (!selectedModel) {
-      return undefined;
-    }
-    return isRecommendedAgentModel(selectedModel.model);
-  }, [selectedModel]);
+  // Listed models already fit their mode. Only the app's own choice may not,
+  // so the app is asked what it is before warning.
+  const ideMessenger = useContext(IdeMessengerContext);
+  const [appModel, setAppModel] = useState<string>();
+  const isAppChoice = selectedModel?.model === "domo-chat-model";
+  const checkAppModel = useCallback(async () => {
+    if (!isAppChoice) return;
+    const result = await ideMessenger.request("kairo/appModel", undefined);
+    setAppModel(result.status === "success" ? result.content : undefined);
+  }, [isAppChoice, ideMessenger]);
+  useEffect(() => {
+    void checkAppModel();
+  }, [checkAppModel]);
+  const warnAgent =
+    isAppChoice && !!appModel && !fitsMode(appModel, "agent");
 
   const { mainEditor } = useMainEditor();
   const metaKeyLabel = useMemo(() => {
@@ -72,18 +82,16 @@ export function ModeSelect() {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [cycleMode]);
 
-  const notGreatAtAgent = (mode: string) => (
-    <>
-      <ToolTip
-        style={{
-          zIndex: 200001, // in front of listbox
-        }}
-        className="flex items-center gap-1"
-        content={`${mode} might not work well with this model.`}
-      >
-        <ExclamationTriangleIcon className="text-warning h-2.5 w-2.5" />
-      </ToolTip>
-    </>
+  const notGreatAtAgent = () => (
+    <ToolTip
+      style={{
+        zIndex: 200001, // in front of listbox
+      }}
+      className="flex items-center gap-1"
+      content={`${appModel}, selected in the app, is not a coding model.`}
+    >
+      <ExclamationTriangleIcon className="text-warning h-2.5 w-2.5" />
+    </ToolTip>
   );
 
   return (
@@ -91,6 +99,7 @@ export function ModeSelect() {
       <div className="relative">
         <ListboxButton
           data-testid="mode-select-button"
+          onClick={() => void checkAppModel()}
           className="xs:px-2 text-description bg-lightgray/20 gap-1 rounded-full border-none px-1.5 py-0.5 transition-colors duration-200 hover:brightness-110"
         >
           <ModeIcon mode={mode} />
@@ -139,7 +148,6 @@ export function ModeSelect() {
                 <InformationCircleIcon className="h-2.5 w-2.5 flex-shrink-0" />
               </ToolTip>
             </div>
-            {!isGoodAtAgentMode && notGreatAtAgent("Plan")}
             <CheckIcon
               className={`ml-auto h-3 w-3 ${mode === "plan" ? "" : "opacity-0"}`}
             />
@@ -158,7 +166,7 @@ export function ModeSelect() {
                 <InformationCircleIcon className="h-2.5 w-2.5 flex-shrink-0" />
               </ToolTip>
             </div>
-            {!isGoodAtAgentMode && notGreatAtAgent("Agent")}
+            {warnAgent && notGreatAtAgent()}
             <CheckIcon
               className={`ml-auto h-3 w-3 ${mode === "agent" ? "" : "opacity-0"}`}
             />

@@ -14,8 +14,10 @@ const CODING = new Set([
 
 /** The model picked inside the app. It can be either kind, so every mode has it. */
 const APP_CHOICE = "domo-chat-model";
+/** The on-device model. It is the only one of its kind, so every mode has it. */
+const LOCAL = "kairo-local";
 
 /** Agent gets the coding models. Chat and Plan get the others. */
 export function fitsMode(model: string, mode: string): boolean {
-  return model === APP_CHOICE || CODING.has(model) === (mode === "agent");
+  return model === APP_CHOICE || model === LOCAL || CODING.has(model) === (mode === "agent");
 }

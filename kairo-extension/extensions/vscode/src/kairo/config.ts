@@ -6,6 +6,12 @@ export const MARKER = "# Written by Kairo. It is rebuilt at startup.";
 
 const AUTOCOMPLETE_MODEL = "GPT-5.4 nano";
 const EMBEDDING_MODEL = "domo-embedding-model";
+// Runs on the user's computer. Listed once it is downloaded in the app.
+const LOCAL_MODEL = "kairo-local";
+const NAMES: Record<string, string> = {
+  "domo-chat-model": "Kairo (selected in app)",
+  [LOCAL_MODEL]: "Kairo Local (on this computer)",
+};
 // Answers every request with an error.
 const BROKEN = new Set(["GPT-5 mini"]);
 
@@ -19,11 +25,15 @@ export function buildConfig(ids: string[], apiKey: string): string {
   };
   const chat = ids.filter((id) => !/embed/i.test(id) && !BROKEN.has(id));
   const models: object[] = chat.map((id) => ({
-    name: id === "domo-chat-model" ? "Kairo (selected in app)" : id,
+    name: NAMES[id] ?? id,
     ...shared,
     model: id,
     roles: ["chat", "edit", "apply"],
     capabilities: ["tool_use"],
+    // The app starts it with a 32k window, so longer requests would fail.
+    ...(id === LOCAL_MODEL && {
+      defaultCompletionOptions: { contextLength: 32768, maxTokens: 4096 },
+    }),
   }));
   if (chat.includes(AUTOCOMPLETE_MODEL)) {
     models.push({
@@ -51,6 +61,8 @@ export function buildConfig(ids: string[], apiKey: string): string {
     version: "1.0.0",
     schema: "v1",
     models,
+    // @codebase and @folder. Without them nothing is ever sent for embedding.
+    context: [{ provider: "codebase" }, { provider: "folder" }],
   });
   return `${MARKER}\n${yaml}`;
 }

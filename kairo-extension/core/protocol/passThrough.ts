@@ -27,6 +27,7 @@ export const WEBVIEW_TO_CORE_PASS_THROUGH: (keyof ToCoreFromWebviewProtocol)[] =
     "config/deleteModel",
     "config/refreshProfiles",
     "config/openProfile",
+    "kairo/appModel",
     "config/updateSharedConfig",
     "config/updateSelectedModel",
     "mcp/reloadServer",

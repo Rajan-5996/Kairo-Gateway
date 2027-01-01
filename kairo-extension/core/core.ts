@@ -425,6 +425,32 @@ export class Core {
       }
     });
 
+    on("kairo/appModel", async () => {
+      const { config } = await this.configHandler.loadConfig();
+      const alias = config?.modelsByRole.chat.find(
+        (model) => model.model === "domo-chat-model",
+      );
+      if (!alias) {
+        return undefined;
+      }
+      try {
+        const response = await fetch(new URL("models", alias.apiBase), {
+          headers: {
+            Authorization: `Bearer ${alias.apiKey}`,
+            ...alias.requestOptions?.headers,
+          },
+          signal: AbortSignal.timeout(5000),
+        });
+        const { data } = (await response.json()) as {
+          data: { id: string; selected?: string }[];
+        };
+        return data.find((model) => model.id === alias.model)?.selected;
+      } catch {
+        // The app is closed. There is nothing to warn about yet.
+        return undefined;
+      }
+    });
+
     on("config/openProfile", async () => {
       // Kairo writes its own config, so it is never opened.
       void this.ide.showToast("info", "Kairo manages these settings.");

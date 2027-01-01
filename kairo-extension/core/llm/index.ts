@@ -1361,6 +1361,8 @@ export abstract class BaseLLM implements ILLM {
                 const result = await this.openaiAdapter.embed({
                   model: this.model,
                   input: batch,
+                  // Without this the OpenAI library asks for base64, which Kairo rejects.
+                  encoding_format: "float",
                 });
                 return result.data.map((chunk) => chunk.embedding);
               }

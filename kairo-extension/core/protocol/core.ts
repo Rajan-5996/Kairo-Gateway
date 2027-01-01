@@ -111,6 +111,8 @@ export type ToCoreFromIdeOrWebviewProtocol = {
     void,
   ];
   "config/openProfile": [{ profileId: string | undefined }, void];
+  // The model the Kairo app has selected, behind "Kairo (selected in app)".
+  "kairo/appModel": [undefined, string | undefined];
   "config/updateSharedConfig": [SharedConfigSchema, SharedConfigSchema];
   "config/updateSelectedModel": [
     {
